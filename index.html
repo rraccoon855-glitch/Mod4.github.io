@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers – Module 4 Revision</title>
+<style>
+:root{--bg:#f1f2ec;--card:#f9f9f5;--tx:#27302b;--mu:#5d6862;--ac:#3b6a5c;--ln:#d5d9d0;--hi:#e4ebe3}
+@media (prefers-color-scheme:dark){:root{--bg:#1c2220;--card:#232a27;--tx:#d8ded8;--mu:#9aa59e;--ac:#8dbfae;--ln:#37403c;--hi:#2a3430}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 Georgia,"Times New Roman",serif}
+header{padding:28px 18px 8px;max-width:760px;margin:auto}
+h1{font:600 1.7rem/1.25 system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;color:var(--mu)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap;padding:10px 14px}
+nav a{display:inline-block;font:14px system-ui,sans-serif;color:var(--tx);text-decoration:none;padding:4px 11px;border:1px solid var(--ln);border-radius:14px;margin-right:6px}
+nav a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+section{padding-top:26px}
+h2{font:600 1.35rem/1.3 system-ui,sans-serif;color:var(--ac);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+h3{font:600 1.05rem system-ui,sans-serif;margin:20px 0 4px}
+p,ul,ol{margin:8px 0}
+li{margin:3px 0}
+.f{background:var(--hi);border-left:3px solid var(--ac);padding:8px 14px;margin:10px 0;overflow-x:auto;font-size:1.02rem}
+.f div{margin:2px 0}
+figure{margin:14px 0;background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:10px;text-align:center}
+figcaption{font:13px system-ui,sans-serif;color:var(--mu);margin-top:4px}
+svg{max-width:100%;height:auto;stroke:var(--tx);fill:none;stroke-width:1.5}
+svg text{fill:var(--tx);stroke:none;font:12px system-ui,sans-serif}
+svg .c1{stroke:var(--ac);stroke-width:2}
+svg .c2{stroke:var(--mu);stroke-width:2;stroke-dasharray:5 3}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--ln);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--hi)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:6px;margin:10px 0;padding:2px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:9px 0;color:var(--ac)}
+details[open] summary{border-bottom:1px solid var(--ln);margin-bottom:6px}
+.note{font-size:.95rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+<h1>Transformers: Module 4 Revision</h1>
+<p>B.Tech. Electrical Machines. Tap a numerical to reveal its solution.</p>
+</header>
+<nav>
+<a href="#auto">Autotransformer</a><a href="#three">3-phase transformer</a><a href="#dist">Power vs distribution</a><a href="#scott">Scott</a><a href="#vg">Vector groups</a><a href="#par">Parallel operation</a><a href="#tap">Tap-changers</a><a href="#sum">Formula sheet</a>
+</nav>
+<main>
+
+<section id="auto">
+<h2>1. Autotransformer</h2>
+<p>An autotransformer has a <b>single winding</b> that serves as both primary and secondary. Part of the winding is common to both. Energy passes from primary to secondary partly by conduction (direct electrical connection) and partly by transformer action (magnetic coupling).</p>
+<figure>
+<svg viewBox="0 0 300 170" width="300" role="img" aria-label="Step-down autotransformer">
+<path d="M70 20H120M70 20V150M70 150H120M70 80H120"/>
+<path d="M120 20H220M120 80H220M120 150H220" stroke-dasharray="1 0" style="stroke:none"/>
+<path d="M70 20Q92 30 70 40Q92 50 70 60Q92 70 70 80Q92 90 70 100Q92 110 70 120Q92 130 70 140Q92 150 70 150" style="stroke:none"/>
+<rect x="62" y="20" width="16" height="130" style="stroke:var(--ac)"/>
+<path d="M30 20H62M30 150H62M78 80H220M78 150H220M220 80V150M30 20H30"/>
+<text x="4" y="24">V1</text><text x="4" y="154">N</text><text x="226" y="118">V2</text>
+<text x="85" y="55">N1 − N2</text><text x="85" y="122">N2</text>
+<text x="110" y="14">I1 flows in a→b</text><text x="150" y="72">I2</text><text x="150" y="168">common: I2 − I1</text>
+<text x="52" y="16">a</text><text x="52" y="84">b</text><text x="52" y="154">c</text>
+</svg>
+<figcaption>Step-down autotransformer: a–c is the full winding (N<sub>1</sub>), b–c is the common part (N<sub>2</sub>)</figcaption></figure>
+<div class="f"><div>K = V<sub>2</sub>/V<sub>1</sub> = N<sub>2</sub>/N<sub>1</sub> = I<sub>1</sub>/I<sub>2</sub> &nbsp;(ideal, K &lt; 1 for step-down)</div></div>
+<h3>Currents</h3>
+<p>Section a–b has current I<sub>1</sub>. At tap b the load current I<sub>2</sub> returns, so section b–c carries the difference I<sub>2</sub> − I<sub>1</sub>. Since the ampere-turns balance, (N<sub>1</sub> − N<sub>2</sub>)I<sub>1</sub> = N<sub>2</sub>(I<sub>2</sub> − I<sub>1</sub>).</p>
+<h3>Saving of copper (derivation)</h3>
+<p>Copper weight ∝ (number of turns) × (current), at the same current density.</p>
+<div class="f"><div>Two-winding transformer: W<sub>t</sub> ∝ N<sub>1</sub>I<sub>1</sub> + N<sub>2</sub>I<sub>2</sub> = 2N<sub>1</sub>I<sub>1</sub> &nbsp;(as N<sub>1</sub>I<sub>1</sub> = N<sub>2</sub>I<sub>2</sub>)</div>
+<div>Autotransformer: W<sub>a</sub> ∝ (N<sub>1</sub> − N<sub>2</sub>)I<sub>1</sub> + N<sub>2</sub>(I<sub>2</sub> − I<sub>1</sub>) = 2I<sub>1</sub>(N<sub>1</sub> − N<sub>2</sub>)</div>
+<div>W<sub>a</sub>/W<sub>t</sub> = (N<sub>1</sub> − N<sub>2</sub>)/N<sub>1</sub> = <b>1 − K</b></div>
+<div>Saving = W<sub>t</sub> − W<sub>a</sub> = <b>K·W<sub>t</sub></b></div></div>
+<p>The saving is large when K is close to 1 (voltage ratio near 1:1), and falls to nothing as K → 0.</p>
+<h3>Power transfer</h3>
+<div class="f"><div>Input VA = V<sub>1</sub>I<sub>1</sub></div><div>Transformed (magnetic) VA = (V<sub>1</sub> − V<sub>2</sub>)I<sub>1</sub> = (1 − K)·V<sub>1</sub>I<sub>1</sub></div><div>Conducted VA = K·V<sub>1</sub>I<sub>1</sub></div></div>
+<p><b>Advantages:</b> less copper and iron, lower cost, lower losses, higher efficiency, better regulation, smaller size. <b>Disadvantages:</b> no electrical isolation (a fault on the HV side can reach the LV side); a short circuit gives a large fault current because the impedance is low; the neutral must be common. <b>Uses:</b> starting induction motors, variable-voltage supply (variac), voltage boosting in distribution, interconnecting systems whose voltages are close (for example 132 kV/220 kV).</p>
+<details><summary>Numerical 1: 20 kVA, 440/220 V</summary>
+<p>I<sub>1</sub> = 20000/440 = 45.45 A; I<sub>2</sub> = 20000/220 = 90.9 A; common section current = 90.9 − 45.45 = <b>45.45 A</b>. K = 0.5, so copper saving = K = <b>50%</b>. Transformed power = (1 − 0.5) × 20 = <b>10 kVA</b>; conducted = <b>10 kVA</b>.</p></details>
+<details><summary>Numerical 2: 400 V to 300 V, 15 kVA load</summary>
+<p>K = 300/400 = 0.75. I<sub>2</sub> = 15000/300 = 50 A; I<sub>1</sub> = 37.5 A; common current = 12.5 A. Copper saving = <b>75%</b> (weight is 25% of a two-winding unit). Transformed = 0.25×15 = <b>3.75 kVA</b>; conducted = <b>11.25 kVA</b>.</p></details>
+</section>
+
+<section id="three">
+<h2>2. Three-phase transformer</h2>
+<h3>Construction</h3>
+<ul>
+<li><b>Bank of three single-phase units:</b> easy transport, spare unit is cheap, and one faulty unit can be removed (open-delta operation). More costly and bulky.</li>
+<li><b>Single three-phase unit, core type:</b> three limbs, each with LV and HV winding (LV nearest the core). Cheaper, lighter, more efficient, needs less floor space. Five-limb cores give return paths for zero-sequence flux.</li>
+<li><b>Shell type:</b> windings surrounded by the core; used for very high short-circuit strength, special cases.</li>
+<li><b>Accessories:</b> steel tank, insulating oil, radiators (cooling), <b>conservator</b> (oil expansion), <b>breather</b> (silica gel for drying), <b>Buchholz relay</b> (gas-operated protection between tank and conservator), bushings, temperature indicators, tap-changer.</li>
+</ul>
+<h3>Connections</h3>
+<p>Let K = N<sub>2</sub>/N<sub>1</sub> be the phase turns ratio. In star, V<sub>L</sub> = √3V<sub>ph</sub>, I<sub>L</sub> = I<sub>ph</sub>; in delta, V<sub>L</sub> = V<sub>ph</sub>, I<sub>L</sub> = √3I<sub>ph</sub>.</p>
+<table>
+<tr><th>Connection</th><th>Line voltage ratio (V<sub>L2</sub>/V<sub>L1</sub>)</th><th>Phase shift</th><th>Remarks</th></tr>
+<tr><td>Y–Y</td><td>K</td><td>0°</td><td>Neutral available on both sides; winding insulation for V<sub>L</sub>/√3 only. Third-harmonic magnetising current cannot flow, so phase voltages distort and the neutral can shift with unbalanced load. Fix: earth the neutral or add a tertiary delta winding.</td></tr>
+<tr><td>Δ–Δ</td><td>K</td><td>0°</td><td>Third harmonic circulates inside the delta, so waveforms stay sinusoidal. Handles unbalanced load. No neutral. Can run as <b>open delta (V–V)</b> if one unit fails, at 57.7% of the capacity. Used for medium voltage.</td></tr>
+<tr><td>Y–Δ</td><td>√3·K</td><td>30°</td><td>Step-down at the receiving end. Delta secondary absorbs the third harmonic. No neutral on LV.</td></tr>
+<tr><td>Δ–Y</td><td>√3·K</td><td>30°</td><td>Step-up at the generating end; also 4-wire distribution (neutral on LV side), e.g. 11 kV/415 V.</td></tr>
+</table>
+<p>For Y–Δ: V<sub>L2</sub>/V<sub>L1</sub> = V<sub>ph2</sub>/(√3V<sub>ph1</sub>) = K/√3 (so the ratio is K/√3, not √3K). For Δ–Y: V<sub>L2</sub>/V<sub>L1</sub> = √3V<sub>ph2</sub>/V<sub>ph1</sub> = √3K. Check which side is the star before writing the ratio.</p>
+<p><b>Open-delta capacity:</b> two units of rating S<sub>1φ</sub> each give √3·V·I = √3S<sub>1φ</sub> (instead of 3S<sub>1φ</sub>), so the ratio is √3/3 = 57.7%, and utilisation of the two transformers is 86.6%.</p>
+<details><summary>Numerical 3: Δ–Y, 500 kVA, 11 kV/415 V</summary>
+<p>HV line current = 500000/(√3×11000) = 26.24 A; HV phase (delta) current = 26.24/√3 = <b>15.15 A</b>. LV line = phase current = 500000/(√3×415) = <b>695.6 A</b>. LV phase voltage = 415/√3 = 239.6 V. HV phase voltage = 11000 V, so phase turns ratio N<sub>1</sub>/N<sub>2</sub> = 11000/239.6 = <b>45.9</b>.</p></details>
+<details><summary>Numerical 4: open delta</summary>
+<p>A Δ–Δ bank of three 100 kVA units supplies a load. One unit is removed. Find the maximum load in V–V.</p>
+<p>Full bank = 300 kVA. Open delta = √3×100 = <b>173.2 kVA</b> = 57.7% of 300 kVA.</p></details>
+</section>
+
+<section id="dist">
+<h2>3. Power vs distribution transformer; all-day efficiency</h2>
+<table>
+<tr><th></th><th>Power transformer</th><th>Distribution transformer</th></tr>
+<tr><td>Location</td><td>Generating stations, transmission substations</td><td>Near consumers, on poles and plinths</td></tr>
+<tr><td>Rating</td><td>Large (MVA), HV (66 kV and above)</td><td>Small (up to a few hundred kVA), 11 kV/415 V</td></tr>
+<tr><td>Loading</td><td>Operates near full load continuously</td><td>Load varies widely, long light-load periods</td></tr>
+<tr><td>Design aim</td><td>High <b>commercial</b> efficiency at full load, so low copper loss is balanced against core loss</td><td>High <b>all-day</b> efficiency, so core loss is kept small (energised 24 h) and copper loss is higher</td></tr>
+<tr><td>Regulation</td><td>Less critical; on-load tap-changer</td><td>Good regulation needed; off-load tap-changer</td></tr>
+<tr><td>Core flux density</td><td>High</td><td>Lower, to reduce core loss</td></tr>
+<tr><td>Cost, size, cooling</td><td>Large, forced cooling (ONAN/ONAF/OFAF)</td><td>Small, natural cooling (ONAN)</td></tr>
+</table>
+<h3>All-day (energy) efficiency</h3>
+<p>A distribution transformer is always connected to the line, so its core loss occurs for 24 hours. Copper loss depends on the load at each hour. Efficiency at one operating point does not reflect this, so the <b>all-day efficiency</b> is defined on energy over a day:</p>
+<div class="f"><div>η<sub>all-day</sub> = (kWh output in 24 h) / (kWh input in 24 h)</div><div>= Σ(output kW × t) / [Σ(output kW × t) + W<sub>c</sub>×24 + Σ(x²W<sub>cu,FL</sub> × t)]</div><div>x = fraction of full load in each period (x = S/S<sub>rated</sub>)</div></div>
+<p><b>Condition for maximum all-day efficiency:</b> W<sub>c</sub>×24 = Σ(x²W<sub>cu,FL</sub>×t), meaning that daily core loss energy equals daily copper loss energy. Compare with commercial efficiency, where the condition is x²W<sub>cu,FL</sub> = W<sub>c</sub> (loads are the same at all hours).</p>
+<details><summary>Numerical 5: all-day efficiency</summary>
+<p>A 100 kVA distribution transformer: core loss 1 kW, full-load copper loss 1.5 kW. Daily cycle at unity power factor: full load 6 h, half load 10 h, no load 8 h. Find the all-day efficiency.</p>
+<p>Output = 100×6 + 50×10 = 1100 kWh. Core loss = 1×24 = 24 kWh. Copper loss = 1.5×6 + 1.5×(0.5)²×10 = 9 + 3.75 = 12.75 kWh. Input = 1100 + 24 + 12.75 = 1136.75 kWh. η<sub>all-day</sub> = 1100/1136.75 = <b>96.8%</b>. (Full-load commercial efficiency = 100/(100+2.5) = 97.6%, which is higher.)</p></details>
+</section>
+
+<section id="scott">
+<h2>4. Scott connection (3-phase to 2-phase)</h2>
+<p>Two single-phase transformers convert a balanced 3-phase supply into a balanced <b>two-phase</b> supply (two equal voltages 90° apart). Used for two-phase furnaces, traction supply, and in some two-phase power systems.</p>
+<figure>
+<svg viewBox="0 0 340 170" width="340" role="img" aria-label="Scott connection">
+<path class="c1" d="M100 20V150"/><path class="c1" d="M100 85H220"/>
+<circle cx="100" cy="85" r="3"/>
+<text x="90" y="14">B</text><text x="90" y="164">C</text><text x="226" y="89">A</text><text x="106" y="82">D</text>
+<text x="108" y="50">main: N1 (BC)</text><text x="132" y="104">teaser: 0.866 N1</text>
+<path d="M290 40V130M250 85H330" stroke-width="1"/>
+<path class="c1" d="M290 85V45M290 85H325"/>
+<text x="296" y="52">V main</text><text x="296" y="100">V teaser</text><text x="256" y="150">90° apart</text>
+</svg>
+<figcaption>Primary winding layout (left) and the two secondary voltages (right)</figcaption></figure>
+<ul>
+<li><b>Main transformer:</b> primary N<sub>1</sub> turns with centre tap D, connected across lines B and C.</li>
+<li><b>Teaser transformer:</b> primary of 0.866N<sub>1</sub> turns (√3/2 of the main), connected between line A and the centre tap D.</li>
+<li>Both secondaries have the same number of turns N<sub>2</sub>.</li>
+</ul>
+<h3>Why 0.866?</h3>
+<p>The voltage V<sub>AD</sub> is the phasor from A to the midpoint of BC, which is perpendicular to V<sub>BC</sub>. Its magnitude is V<sub>L</sub>cos 30° = (√3/2)V<sub>L</sub> = 0.866V<sub>L</sub>. With the same volts per turn, the teaser needs 0.866N<sub>1</sub> turns, and V<sub>AD</sub> leads V<sub>BC</sub> by 90°, so the secondaries give equal voltages in quadrature. Thus a balanced 2-phase output follows from a balanced 3-phase input.</p>
+<p>Under balanced two-phase load, the three line currents are equal and balanced; the teaser carries the line current of A, and the main carries 0.866 of line current (with the neutral point D fixed). The teaser primary current is I<sub>A</sub> and the main primary current is 0.866I<sub>A</sub>.</p>
+<details><summary>Numerical 6: Scott connection</summary>
+<p>A 3300 V, 3-phase supply feeds a Scott-connected bank giving two-phase 220 V, with 50 A in each secondary phase. Find the primary turns ratios and line current.</p>
+<p>Main ratio = 3300/220 = <b>15</b>. Teaser primary voltage = 0.866×3300 = 2858 V, so teaser ratio = 2858/220 = <b>12.99</b>. Output = 2×220×50 = 22 kVA. Line current = 22000/(√3×3300) = <b>3.85 A</b>. Teaser primary current = 50/12.99 = 3.85 A; main primary current = 50/15 = 3.33 A (= 0.866×3.85).</p></details>
+</section>
+
+<section id="vg">
+<h2>5. Vector groups</h2>
+<p>A vector group has three parts: a <b>capital letter</b> for the HV connection (Y or D), a <b>small letter</b> for the LV connection (y, d), and a <b>clock number</b> n. The HV line-to-neutral phasor is taken at 12 o’clock; the LV phasor then points at hour n. Each hour is 30°, and the LV voltage lags the HV by 30°×n. (If a neutral is brought out, N or n is added, e.g. Dyn11.)</p>
+<figure>
+<svg viewBox="0 0 300 130" width="300" role="img" aria-label="Clock diagrams for Yd1 and Yd11">
+<circle cx="70" cy="62" r="46"/><circle cx="230" cy="62" r="46"/>
+<path class="c1" d="M70 62V16"/><path class="c2" d="M70 62L93 22"/>
+<path class="c1" d="M230 62V16"/><path class="c2" d="M230 62L207 22"/>
+<text x="60" y="12">HV</text><text x="98" y="22">LV</text>
+<text x="220" y="12">HV</text><text x="188" y="22">LV</text>
+<text x="46" y="125">Yd1: LV lags 30°</text><text x="196" y="125">Yd11: LV leads 30°</text>
+</svg>
+<figcaption>HV at 12 o’clock; LV at 1 o’clock (lag) and 11 o’clock (lead)</figcaption></figure>
+<table>
+<tr><th>Group</th><th>Displacement</th><th>Notes</th></tr>
+<tr><td>Yy0</td><td>0°</td><td>Simple; same-phase in and out. Third harmonic problem unless tertiary or earthed neutral.</td></tr>
+<tr><td>Dd0</td><td>0°</td><td>No harmonic problem; can be used in open delta.</td></tr>
+<tr><td>Yd1</td><td>LV lags 30°</td><td>Step-down, delta LV absorbs the third harmonic.</td></tr>
+<tr><td>Yd11</td><td>LV leads 30°</td><td>Same as Yd1 with opposite shift; common in practice.</td></tr>
+<tr><td>Dy1</td><td>LV lags 30°</td><td>Step-up or distribution (Dyn11 is the most common distribution group).</td></tr>
+<tr><td>Dy11</td><td>LV leads 30°</td><td>Same as Dy1 with opposite shift.</td></tr>
+</table>
+<h3>How to find the group from the connections</h3>
+<ol>
+<li>Draw the HV phasor diagram (phases RYB). Label the winding ends from the polarity marks.</li>
+<li>Draw each LV winding parallel to the HV winding on the same limb, with the same polarity, to fix its direction.</li>
+<li>Join the LV windings in star or delta as shown, then draw the LV line-to-neutral phasor (for delta, take the line-to-line voltage and shift by 30°).</li>
+<li>Read the angle between HV and LV phasors in hours.</li>
+</ol>
+<p>Swapping the line connections (for example interchanging two lines) turns Yd1 into Yd11. Groups of the same displacement, such as Dy1 and Yd1, can be paralleled; Yd1 and Yd11 cannot be paralleled directly because the 60° difference gives large circulating currents.</p>
+</section>
+
+<section id="par">
+<h2>6. Parallel operation</h2>
+<p>Transformers are paralleled to meet growing load, to give continuity of service when one is under maintenance, and for efficiency at light load (switch off one unit).</p>
+<h3>Essential conditions</h3>
+<ul>
+<li><b>Same polarity</b> (single-phase): otherwise a short-circuit current circulates.</li>
+<li><b>Same voltage ratio:</b> otherwise a circulating current I<sub>c</sub> = ΔE/(Z<sub>A</sub> + Z<sub>B</sub>) flows even at no load, wasting copper loss and reducing capacity.</li>
+<li><b>Same phase sequence</b> and <b>zero phase displacement</b> between secondaries (3-phase): same vector group, or groups with equal displacement and matching sequence.</li>
+<li><b>Same frequency</b> (automatic if supplied from the same grid).</li>
+</ul>
+<h3>Desirable conditions</h3>
+<ul>
+<li><b>Same per-unit (percentage) impedance on their own kVA bases</b>: each unit then shares the load in proportion to its kVA rating.</li>
+<li><b>Same X/R ratio:</b> the currents are then in phase, so the total capacity equals the sum of the ratings and each unit works at the same power factor.</li>
+</ul>
+<h3>Load sharing (derivation)</h3>
+<p>Both units have the same terminal voltage, so Z<sub>A</sub>I<sub>A</sub> = Z<sub>B</sub>I<sub>B</sub>. Multiplying by the rated voltage and using Z<sub>pu</sub> = Z I<sub>rated</sub>/V:</p>
+<div class="f"><div>S<sub>A</sub>/S<sub>B</sub> = (kVA<sub>A</sub>/Z%<sub>A</sub>) / (kVA<sub>B</sub>/Z%<sub>B</sub>)</div><div>S<sub>A</sub> = S<sub>total</sub> × (kVA<sub>A</sub>/Z%<sub>A</sub>) / [kVA<sub>A</sub>/Z%<sub>A</sub> + kVA<sub>B</sub>/Z%<sub>B</sub>]</div></div>
+<p>The unit with the <b>lower</b> per-unit impedance takes more load relative to its rating and reaches full load first.</p>
+<table>
+<tr><th>Can be paralleled?</th><th>Groups</th></tr>
+<tr><td>Yes</td><td>Yy0 with Dd0; Yd1 with Dy1; Yd11 with Dy11; same group with same group</td></tr>
+<tr><td>No</td><td>Yy0 with Yd1 (30° shift); Yd1 with Yd11 (60° shift)</td></tr>
+</table>
+<p class="note">Before closing the paralleling switch on a 3-phase unit, check the phase sequence and voltage with synchronising lamps or a synchroscope.</p>
+<details><summary>Numerical 7: load sharing</summary>
+<p>Transformer A: 500 kVA, Z = 4%. Transformer B: 750 kVA, Z = 5%. Same ratio, equal X/R. Total load 1000 kVA. Find the share, and the largest total load without overloading either.</p>
+<p>500/4 = 125; 750/5 = 150. S<sub>A</sub> = 1000×125/275 = <b>454.5 kVA</b> (90.9% of rating); S<sub>B</sub> = <b>545.5 kVA</b> (72.7%). A (lower Z% relative to its kVA) reaches full load first. With S<sub>A</sub> = 500: S<sub>total</sub> = 500×275/125 = <b>1100 kVA</b>, with B at 600 kVA. This is less than the 1250 kVA sum of ratings.</p></details>
+</section>
+
+<section id="tap">
+<h2>7. Tap-changers</h2>
+<p>Load and supply variation change the secondary voltage. A tap-changer adjusts the turns ratio by selecting different tapping points on a winding. Taps are on the <b>HV winding</b> (low current, so small contacts, and more turns, so finer voltage steps), usually at the neutral end for a star winding (lower insulation needed).</p>
+<figure>
+<svg viewBox="0 0 230 160" width="230" role="img" aria-label="Tap changing">
+<rect x="50" y="14" width="14" height="124"/>
+<path d="M40 20H50M40 51H50M40 82H50M40 113H50M40 138H50"/>
+<circle cx="38" cy="20" r="3"/><circle cx="38" cy="51" r="3"/><circle cx="38" cy="82" r="3"/><circle cx="38" cy="113" r="3"/>
+<path class="c1" d="M38 82L10 82M10 82V150H100"/><path class="c1" d="M6 120L38 82"/>
+<text x="68" y="24">Tap 1</text><text x="68" y="55">Tap 2</text><text x="68" y="86">Tap 3</text><text x="68" y="117">Tap 4</text>
+<text x="110" y="154">to line</text><text x="6" y="112">selector</text>
+</svg>
+<figcaption>A tap selector moves between tappings of the winding</figcaption></figure>
+<h3>Off-load (off-circuit) tap-changer</h3>
+<ul>
+<li>Transformer must be <b>de-energised</b> before changing the tap, because switching under load would cause arcing and a short-circuited turn.</li>
+<li>Manual switch or link on the tank; very simple, cheap, reliable.</li>
+<li>Typical range ±5% in 2.5% steps; used for seasonal or permanent adjustments, mostly in distribution transformers.</li>
+</ul>
+<h3>On-load tap-changer (OLTC)</h3>
+<ul>
+<li>Changes taps <b>without interrupting the load current</b>, so the supply continues. Used in power transformers and where voltage must be regulated continuously, often automatically through a voltage-sensing relay.</li>
+<li>A <b>selector switch</b> picks the next tap (no current). A <b>diverter switch</b> then transfers the load current between taps through a <b>transition impedance</b>, which limits the circulating current in the bridged section. The impedance is either a resistor (high-speed resistor type) or a reactor (reactor type).</li>
+</ul>
+<p><b>Resistor-type sequence</b> (moving from tap n to n+1, two transition resistors R):</p>
+<ol>
+<li>Load flows through tap n via the diverter contact, through one side.</li>
+<li>The selector for tap n+1 is connected with no current in it.</li>
+<li>The diverter bridges both taps through the two resistors; the load shares through them and the circulating current is limited by R.</li>
+<li>The tap n contact opens; all the load current is now on tap n+1, and the resistor is bypassed.</li>
+</ol>
+<p>The diverter operates inside its own oil compartment, because arcing occurs there and would contaminate the main tank oil.</p>
+<table>
+<tr><th></th><th>Off-load</th><th>On-load</th></tr>
+<tr><td>Operated when</td><td>Transformer is isolated</td><td>Transformer is in service</td></tr>
+<tr><td>Cost, complexity</td><td>Low</td><td>High (motor drive, relays, separate oil chamber)</td></tr>
+<tr><td>Typical use</td><td>Distribution transformers</td><td>Power and substation transformers</td></tr>
+</table>
+</section>
+
+<section id="sum">
+<h2>8. Formula sheet</h2>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Autotransformer ratio</td><td>K = V<sub>2</sub>/V<sub>1</sub> = I<sub>1</sub>/I<sub>2</sub></td></tr>
+<tr><td>Common-section current</td><td>I<sub>2</sub> − I<sub>1</sub> = I<sub>1</sub>(1 − K)/K</td></tr>
+<tr><td>Copper: auto vs two-winding</td><td>W<sub>a</sub> = (1 − K)W<sub>t</sub>; saving = K·W<sub>t</sub></td></tr>
+<tr><td>Transformed / conducted VA</td><td>(1 − K)V<sub>1</sub>I<sub>1</sub> / K V<sub>1</sub>I<sub>1</sub></td></tr>
+<tr><td>Y–Δ, Δ–Y line ratio</td><td>K/√3 (Y–Δ), √3K (Δ–Y); K = N<sub>2</sub>/N<sub>1</sub></td></tr>
+<tr><td>Open-delta capacity</td><td>√3 S<sub>1φ</sub>, which is 57.7% of the Δ bank</td></tr>
+<tr><td>All-day efficiency</td><td>kWh out / (kWh out + 24W<sub>c</sub> + Σx²W<sub>cu</sub>t)</td></tr>
+<tr><td>Max all-day efficiency</td><td>24W<sub>c</sub> = Σx²W<sub>cu,FL</sub>t</td></tr>
+<tr><td>Scott: teaser turns</td><td>0.866 × main primary turns</td></tr>
+<tr><td>Load sharing</td><td>S<sub>A</sub>/S<sub>B</sub> = (kVA<sub>A</sub>/Z%<sub>A</sub>)/(kVA<sub>B</sub>/Z%<sub>B</sub>)</td></tr>
+<tr><td>Circulating current</td><td>I<sub>c</sub> = ΔE/(Z<sub>A</sub> + Z<sub>B</sub>)</td></tr>
+<tr><td>Vector group shift</td><td>30° × clock number (LV lags HV)</td></tr>
+</table>
+</section>
+
+</main>
+</body>
+</html>
